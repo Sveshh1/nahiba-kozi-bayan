@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3b000b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Нахіба козі баян</title>
+<style>
+:root{--gold:#e8c16b;--cream:#fff8ed}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:var(--cream)}
+body{min-height:100svh;background:#260008 url("assets/silk-background.png") center/cover fixed no-repeat;overscroll-behavior:none}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(120deg,#21000666,#36000a33 48%,#17000466);pointer-events:none}
+.screen{position:relative;min-height:100svh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom))}
+.screen.active{display:flex}
+.topbar{width:min(1180px,100%);display:flex;justify-content:space-between;align-items:center;margin:0 auto 10px}
+.navbtn{min-height:48px;border:1.5px solid var(--gold);background:#3d000cdd;color:var(--cream);padding:12px 18px;border-radius:12px;font-weight:800;letter-spacing:.5px;font-size:14px;cursor:pointer;touch-action:manipulation}
+.home-head{text-align:center;margin:0 0 18px}
+h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,54px);letter-spacing:2px;margin:0 0 7px;text-shadow:0 3px 16px #140003}
+.subtitle{font-size:clamp(12px,1.4vw,17px);letter-spacing:3px;color:#f2d89f;margin:0}
+.goats{width:min(1180px,100%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,20px)}
+.goat-card{height:clamp(175px,24vh,245px);padding:8px 10px;border:1.5px solid #e7c16c;border-radius:18px;background:linear-gradient(145deg,rgba(91,0,19,.9),rgba(39,0,8,.92));box-shadow:0 10px 25px #15000455,inset 0 0 0 1px #fff1c522;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;overflow:hidden;touch-action:manipulation}
+.goat-card img{display:block;width:100%;height:calc(100% - 28px);object-fit:contain;min-height:0}
+.goat-card .label{height:24px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;letter-spacing:2px;color:#f5d99d}
+.home-foot{margin:14px 0 0;color:#e7c98c;font-size:12px;letter-spacing:1px;text-align:center}
+.music-title{font-family:Georgia,serif;font-size:clamp(30px,4vw,52px);letter-spacing:2px;margin:4px 0 2px;text-align:center}
+.music-sub{color:#f1d69a;font-size:12px;letter-spacing:2px;margin:0 0 4px}
+.hero{height:clamp(170px,30vh,300px);width:min(420px,70vw);display:flex;align-items:center;justify-content:center;margin:4px 0 14px}
+.hero img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 9px #14000388)}
+.controls{width:min(920px,100%);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.music-btn{min-height:132px;border:2px solid var(--gold);border-radius:19px;background:linear-gradient(135deg,#980020,#5a0012 72%);color:#fff8ed;cursor:pointer;box-shadow:0 12px 28px #14000377;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;touch-action:manipulation}
+.music-btn.secondary{background:linear-gradient(135deg,#640015,#300008 78%)}
+.music-btn .icon{font-size:30px;line-height:1}
+.music-btn .name{font-family:Georgia,serif;font-size:clamp(19px,2.6vw,29px);font-weight:800;letter-spacing:1px;text-align:center}
+.music-btn .hint{font-size:11px;letter-spacing:1px;color:#f4d89e;text-align:center}
+.music-btn.playing{outline:3px solid #fff1c8;box-shadow:0 0 0 7px #e8c16b33,0 14px 32px #100003;filter:brightness(1.2)}
+.status{min-height:22px;margin:14px 0 0;color:#f5dfa9;font-size:13px;letter-spacing:.6px;text-align:center}
+@media(max-width:720px){.screen{justify-content:flex-start;padding-top:max(12px,env(safe-area-inset-top))}.goats{gap:9px}.goat-card{height:clamp(145px,22vh,190px);padding:6px}.goat-card .label{font-size:11px;letter-spacing:1px}.navbtn{font-size:12px;padding:10px 12px;min-height:44px}.home-head{margin-bottom:14px}.home-foot{margin-top:12px}}
+@media(max-width:480px){.screen{padding-left:12px;padding-right:12px}.goats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.goat-card{height:clamp(145px,22vh,180px)}.controls{gap:10px}.music-btn{min-height:120px;padding:8px}.music-btn .name{font-size:18px}.music-btn .hint{font-size:10px}.hero{height:clamp(160px,26vh,220px);margin:2px 0 12px}.music-title{margin-top:5px}}
+@media(orientation:landscape) and (max-height:520px){.screen{padding-top:8px;padding-bottom:8px}.goat-card{height:145px}.hero{height:110px;margin:0}.music-btn{min-height:90px}.music-title{font-size:28px}}
+</style></head>
+<body>
+<section class="screen active" id="home">
+<div class="topbar"><span></span><button class="navbtn" id="fullscreenHome">⛶ НА ВЕСЬ ЕКРАН</button></div>
+<header class="home-head"><h1>НАХІБА КОЗІ БАЯН?</h1><p class="subtitle">ОБИРАЙ СВОЮ КОЗУ</p></header>
+<div class="goats" id="goats"></div><p class="home-foot">ОБЕРИ КІЗОНЬКУ, ЩОБ ВІДКРИТИ ЇЇ МУЗИКУ</p>
+</section>
+<section class="screen" id="music">
+<div class="topbar"><button class="navbtn" id="back">← ДО ВИБОРУ КІЗ</button><button class="navbtn" id="fullscreen">⛶ НА ВЕСЬ ЕКРАН</button></div>
+<h2 class="music-title" id="title">КОЗА №1</h2><p class="music-sub">ОБИРАЙ МУЗИЧНУ ВЕРСІЮ</p>
+<div class="hero"><img id="hero" alt="Обрана кізонька"></div>
+<div class="controls">
+<button class="music-btn" id="bayan"><span class="icon">🪗</span><span class="name">БАЯННА ВЕРСІЯ</span><span class="hint">НАТИСНИ, ЩОБ УВІМКНУТИ</span></button>
+<button class="music-btn secondary" id="original"><span class="icon">♫</span><span class="name">ОРИГІНАЛ</span><span class="hint">НАТИСНИ, ЩОБ УВІМКНУТИ</span></button>
+</div><p class="status" id="status">МУЗИКУ НЕ УВІМКНЕНО</p>
+</section>
+<script>
+const home=document.getElementById('home'),music=document.getElementById('music'),grid=document.getElementById('goats');
+const hero=document.getElementById('hero'),title=document.getElementById('title'),status=document.getElementById('status');
+const bayan=document.getElementById('bayan'),original=document.getElementById('original');
+let chosen=0,active=null,player=null;
+const goatSrc=i=>`assets/goat${i+1}.png`;
+for(let i=0;i<9;i++){
+ const btn=document.createElement('button');btn.className='goat-card';btn.type='button';btn.setAttribute('aria-label','Коза №'+(i+1));
+ const img=document.createElement('img');img.src=goatSrc(i);img.alt='Кізонька '+(i+1);
+ const label=document.createElement('span');label.className='label';label.textContent='КОЗА №'+(i+1);
+ btn.append(img,label);btn.addEventListener('click',()=>openGoat(i));grid.append(btn);
+}
+function resetButton(btn){btn.classList.remove('playing');btn.querySelector('.hint').textContent='НАТИСНИ, ЩОБ УВІМКНУТИ'}
+function stop(){if(player){player.pause();player.currentTime=0;player=null}active=null;resetButton(bayan);resetButton(original)}
+function openGoat(i){stop();chosen=i;title.textContent='КОЗА №'+(i+1);hero.src=goatSrc(i);status.textContent='МУЗИКУ НЕ УВІМКНЕНО';home.classList.remove('active');music.classList.add('active')}
+function toggle(kind){
+ if(active===kind){stop();status.textContent='МУЗИКУ ЗУПИНЕНО';return}
+ stop();const src=`assets/goat${chosen+1}_${kind}.mp3`;player=new Audio(src);active=kind;
+ const btn=kind==='bayan'?bayan:original;btn.classList.add('playing');btn.querySelector('.hint').textContent='▶ ЗАРАЗ ГРАЄ · НАТИСНИ ДЛЯ СТОПУ';
+ status.textContent=kind==='bayan'?'ГРАЄ БАЯННА ВЕРСІЯ':'ГРАЄ ОРИГІНАЛ';
+ player.addEventListener('ended',()=>{stop();status.textContent='КОМПОЗИЦІЯ ЗАВЕРШИЛАСЯ'});
+ player.play().catch(()=>{stop();status.textContent='НЕ ВДАЛОСЯ ЗАПУСТИТИ МУЗИКУ. ПЕРЕВІР ЗВУК І СПРОБУЙ ЩЕ РАЗ.'});
+}
+bayan.addEventListener('click',()=>toggle('bayan'));original.addEventListener('click',()=>toggle('original'));
+document.getElementById('back').addEventListener('click',()=>{stop();music.classList.remove('active');home.classList.add('active')});
+async function toggleFullscreen(){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else if(document.exitFullscreen){await document.exitFullscreen()}}catch(e){status.textContent='На цьому пристрої повноекранний режим керується браузером'}}
+document.getElementById('fullscreen').addEventListener('click',toggleFullscreen);document.getElementById('fullscreenHome').addEventListener('click',toggleFullscreen);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&music.classList.contains('active')){stop();music.classList.remove('active');home.classList.add('active')}});
+</script></body></html>
